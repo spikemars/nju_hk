@@ -7,6 +7,11 @@ module.exports = {
       center: true,
     },
     extend: {
+      fontFamily: {
+        display: ['"PingFang SC"', '"Noto Sans SC"', '"Hiragino Sans GB"', '"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Helvetica Neue"', 'sans-serif'],
+        body:    ['"PingFang SC"', '"Noto Sans SC"', '"Hiragino Sans GB"', '"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Helvetica Neue"', 'sans-serif'],
+        mono:    ['"JetBrains Mono"', '"SF Mono"', '"Fira Code"', 'monospace'],
+      },
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',

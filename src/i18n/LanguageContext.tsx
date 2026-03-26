@@ -3,7 +3,7 @@
  * @description Global language context providing Simplified Chinese, Traditional Chinese and English switching.
  */
 
-import React, { createContext, useContext, useMemo, useState } from 'react'
+import React, { createContext, useCallback, useContext, useMemo, useState } from 'react'
 
 /**
  * Supported language codes for the site.
@@ -64,22 +64,14 @@ export const LanguageProvider: React.FC<React.PropsWithChildren> = ({
 }) => {
   const [language, setLanguageState] = useState<Language>(getInitialLanguage)
 
-  /**
-   * Updates current language and persists it to localStorage.
-   */
-  const setLanguage = (next: Language): void => {
+  const setLanguage = useCallback((next: Language): void => {
     setLanguageState(next)
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem('site-language', next)
-    }
-  }
+    window.localStorage.setItem('site-language', next)
+  }, [])
 
   const value = useMemo(
-    () => ({
-      language,
-      setLanguage,
-    }),
-    [language],
+    () => ({ language, setLanguage }),
+    [language, setLanguage],
   )
 
   return (

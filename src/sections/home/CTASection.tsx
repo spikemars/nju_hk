@@ -1,73 +1,95 @@
-/**
- * @file CTASection.tsx
- * @description Final call-to-action band encouraging users to start their GBA journey.
- */
-
 import React from 'react'
 import { useLanguage, type Language } from '../../i18n/LanguageContext'
+import { useReveal } from '../../hooks/use-reveal'
 
-/**
- * Returns localized CTA copy.
- */
-const getCtaCopy = (
-  language: Language,
-): { title: string; body: string; button: string } => {
-  if (language === 'en') {
-    return {
-      title: 'Start your Greater Bay Area journey',
-      body:
-        'Whether you are considering setting up an entity in Hong Kong or looking for the right GBA city and partners, we are ready to be your trusted first stop.',
-      button: 'Talk to us',
-    }
-  }
-
-  if (language === 'zh-HK') {
-    return {
-      title: '開啟您的大灣區發展之旅',
-      body:
-        '無論您正考慮赴港設立實體，還是為項目尋找合適的落地城市與合作夥伴，我們都樂意成為您可信賴的第一站。',
-      button: '立即諮詢',
-    }
-  }
-
-  return {
-    title: '开启您的大湾区发展之旅',
-    body:
-      '无论您正考虑赴港设立实体，还是在为项目寻找合适的落地城市与合作伙伴，我们都乐意成为您可信赖的第一站。',
-    button: '立即咨询',
-  }
+const COPY: Record<Language, { question: string; sub: string; cta: string }> = {
+  'zh-CN': {
+    question: '准备好了？',
+    sub:      '让我们开始您的跨境创业之旅',
+    cta:      '联系我们',
+  },
+  'zh-HK': {
+    question: '準備好了？',
+    sub:      '讓我們開始您的跨境創業之旅',
+    cta:      '聯絡我們',
+  },
+  en: {
+    question: 'Ready?',
+    sub:      "Let's start your cross-border entrepreneurship journey",
+    cta:      'Get in touch',
+  },
 }
 
-/**
- * @description Bottom CTA encouraging immediate consultation.
- */
 export const CTASection: React.FC = () => {
   const { language } = useLanguage()
-  const copy = getCtaCopy(language)
+  const c = COPY[language]
+  const { ref, visible } = useReveal(0.3)
+
+  const scrollToContact = (e: React.MouseEvent) => {
+    e.preventDefault()
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   return (
-    <section className="bg-slate-900" aria-labelledby="cta-heading">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
-        <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2
-              id="cta-heading"
-              className="text-xl font-semibold tracking-tight text-white sm:text-2xl"
-            >
-              {copy.title}
-            </h2>
-            <p className="mt-2 text-sm text-slate-200 sm:text-base">
-              {copy.body}
-            </p>
-          </div>
+    <section
+      aria-label="Call to action"
+      style={{
+        minHeight: '100vh',
+        background: 'var(--bg-primary)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <div
+        ref={ref}
+        style={{ textAlign: 'center', padding: '0 var(--side-pad)' }}
+      >
+        {/* Main question */}
+        <div
+          className={`reveal${visible ? ' visible' : ''}`}
+          style={{
+            fontSize: 'var(--type-display)',
+            fontWeight: 700,
+            color: 'var(--ink-primary)',
+            lineHeight: 1.0,
+            letterSpacing: '-0.02em',
+          }}
+        >
+          {c.question}
+        </div>
+
+        {/* Sub */}
+        <div
+          className={`reveal${visible ? ' visible delay-1' : ''}`}
+          style={{
+            fontSize: 'var(--type-subtitle)',
+            fontWeight: 400,
+            color: 'var(--ink-secondary)',
+            marginTop: 16,
+            lineHeight: 1.4,
+          }}
+        >
+          {c.sub}
+        </div>
+
+        {/* CTA link */}
+        <div
+          className={`reveal${visible ? ' visible delay-2' : ''}`}
+          style={{ marginTop: 52 }}
+        >
           <a
             href="#contact"
-            className="inline-flex items-center rounded-full bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-amber-400"
+            onClick={scrollToContact}
+            className="accent-link"
+            style={{ fontSize: 'var(--type-title)' }}
           >
-            {copy.button}
+            {c.cta}&nbsp;<span className="arrow">→</span>
           </a>
         </div>
       </div>
     </section>
   )
 }
+
+export default CTASection
